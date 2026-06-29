@@ -1,0 +1,59 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// ====== Model Pengguna ======
+model User {
+  id          Int       @id @default(autoincrement())
+  name        String
+  email       String    @unique
+  phone       String?
+  location    String?   @default("Banda Aceh")
+  greenPoints Int       @default(0)
+  role        String    @default("user") // user | admin | collector
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  // Relasi
+  deposits    WasteDeposit[]
+}
+
+// ====== Model Setoran Limbah ======
+model WasteDeposit {
+  id            Int       @id @default(autoincrement())
+  wasteType     String    // kulit | kepala | ekor | campuran
+  weightKg      Float
+  pointsEarned  Int
+  latitude      Float?
+  longitude     Float?
+  notes         String?
+  status        String    @default("pending") // pending | verified | rejected
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  // Relasi
+  userId        Int
+  user          User      @relation(fields: [userId], references: [id])
+}
+
+// ====== Model Berita/Artikel ======
+model Article {
+  id          Int       @id @default(autoincrement())
+  title       String
+  excerpt     String
+  content     String?
+  category    String    // edukasi | program | komunitas | tips
+  featured    Boolean   @default(false)
+  readTime    String?   @default("3 menit")
+  color       String?   @default("#5A9987")
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+}
