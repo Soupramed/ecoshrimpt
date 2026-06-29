@@ -1,301 +1,150 @@
 "use client";
 
-import {
-  ArrowLeft,
-  Calendar,
-  ChevronRight,
-  Clock,
-  Leaf,
-  Newspaper,
-  TrendingUp,
-  Users,
-} from "lucide-react";
+import { ArrowLeft, ChevronRight, Leaf, Share2, Bookmark } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
 
-const categories = ["Semua", "Edukasi", "Program", "Komunitas", "Tips"];
-
-const newsData = [
-  {
-    id: 1,
-    title: "Chitin dari Limbah Udang: Potensi Besar untuk Industri",
-    excerpt:
-      "Chitin yang diekstrak dari kulit udang dapat digunakan dalam industri farmasi, kosmetik, dan pertanian. Pelajari bagaimana limbah bisa jadi emas.",
-    category: "Edukasi",
-    date: "28 Jun 2026",
-    readTime: "5 menit",
-    featured: true,
-    color: "#5A9987",
-  },
-  {
-    id: 2,
-    title: "Program Setoran Limbah Memasuki Fase 2 di Banda Aceh",
-    excerpt:
-      "Setelah sukses di fase pertama, program waste exchange EcoShrimp diperluas ke 5 kecamatan baru di Banda Aceh.",
-    category: "Program",
-    date: "25 Jun 2026",
-    readTime: "3 menit",
-    featured: false,
-    color: "#F75E28",
-  },
-  {
-    id: 3,
-    title: "Komunitas Nelayan Lampulo Raih 10.000 Green Points",
-    excerpt:
-      "Kelompok nelayan di Gampong Lampulo menjadi kontributor terbesar dalam pengumpulan limbah udang bulan ini.",
-    category: "Komunitas",
-    date: "22 Jun 2026",
-    readTime: "4 menit",
-    featured: false,
-    color: "#2d8cf0",
-  },
-  {
-    id: 4,
-    title: "5 Tips Menyimpan Limbah Udang Agar Tetap Berkualitas",
-    excerpt:
-      "Kualitas limbah menentukan jumlah poin yang didapat. Berikut cara tepat menyimpan limbah sebelum disetor.",
-    category: "Tips",
-    date: "18 Jun 2026",
-    readTime: "3 menit",
-    featured: false,
-    color: "#e6a817",
-  },
-  {
-    id: 5,
-    title: "Studi: Chitosan Efektif sebagai Pengawet Alami Makanan",
-    excerpt:
-      "Penelitian terbaru dari Universitas Syiah Kuala menunjukkan chitosan dari limbah udang dapat menggantikan pengawet sintetis.",
-    category: "Edukasi",
-    date: "15 Jun 2026",
-    readTime: "6 menit",
-    featured: false,
-    color: "#5A9987",
-  },
-  {
-    id: 6,
-    title: "Kolaborasi EcoShrimp dengan Dinas Kelautan Aceh",
-    excerpt:
-      "MoU ditandatangani untuk memperluas jangkauan program daur ulang limbah udang ke seluruh pesisir Aceh.",
-    category: "Program",
-    date: "10 Jun 2026",
-    readTime: "4 menit",
-    featured: false,
-    color: "#F75E28",
-  },
-];
-
-export default function BeritaPage() {
-  const [activeCategory, setActiveCategory] = useState("Semua");
-
-  const filtered =
-    activeCategory === "Semua"
-      ? newsData
-      : newsData.filter((n) => n.category === activeCategory);
-
-  const featured = newsData.find((n) => n.featured);
-  const rest = filtered.filter((n) => !n.featured || activeCategory !== "Semua");
-
+export default function ArticleDetailPage() {
   return (
-    <div className="min-h-dvh">
+    <div className="min-h-dvh bg-background pb-20">
       {/* ====== Header ====== */}
-      <div className="gradient-hero px-5 pt-12 pb-8 relative overflow-hidden">
-        <div className="absolute inset-0 overflow-hidden pointer-events-none">
-          <div
-            className="absolute -top-8 -right-8 w-32 h-32 rounded-full opacity-10"
-            style={{ background: "var(--seafoam-mint)" }}
-          />
-        </div>
-        <div className="relative">
-          <Link
-            href="/"
-            className="inline-flex items-center gap-1 text-white/70 text-sm mb-4 hover:text-white transition-colors"
-          >
-            <ArrowLeft size={16} />
-            Kembali
-          </Link>
-          <div className="flex items-center gap-3">
-            <div
-              className="w-12 h-12 rounded-2xl flex items-center justify-center"
-              style={{ background: "rgba(255, 255, 255, 0.15)" }}
-            >
-              <Newspaper size={24} className="text-white" />
-            </div>
-            <div>
-              <h1 className="text-xl font-bold text-white">Berita & Edukasi</h1>
-              <p className="text-white/70 text-xs">
-                Informasi terbaru seputar pengelolaan limbah udang
-              </p>
-            </div>
-          </div>
-        </div>
-
-        {/* Wave */}
-        <svg
-          className="absolute bottom-0 left-0 w-full"
-          viewBox="0 0 1440 60"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-          preserveAspectRatio="none"
-          style={{ height: "30px" }}
+      <div className="sticky top-0 z-40 bg-background/90 backdrop-blur-md border-b border-[var(--ocean-green)]/10 px-5 py-4 flex items-center justify-between">
+        <Link
+          href="/"
+          className="w-10 h-10 rounded-full flex items-center justify-center bg-white border border-[var(--ocean-green)]/10 text-[var(--ocean-green)] hover:bg-[var(--seafoam-mint)] transition-colors shadow-sm"
         >
-          <path
-            d="M0 30C360 60 720 0 1080 30C1260 45 1380 20 1440 30V60H0V30Z"
-            fill="var(--background)"
+          <ArrowLeft size={20} />
+        </Link>
+        <div className="flex gap-2">
+          <button className="w-10 h-10 rounded-full flex items-center justify-center bg-white border border-[var(--ocean-green)]/10 text-[var(--ocean-green)] hover:bg-[var(--seafoam-mint)] transition-colors shadow-sm">
+            <Bookmark size={18} />
+          </button>
+          <button className="w-10 h-10 rounded-full flex items-center justify-center bg-white border border-[var(--ocean-green)]/10 text-[var(--ocean-green)] hover:bg-[var(--seafoam-mint)] transition-colors shadow-sm">
+            <Share2 size={18} />
+          </button>
+        </div>
+      </div>
+
+      {/* ====== Hero Image ====== */}
+      <div className="relative w-full h-[300px] md:h-[450px]">
+        <Image
+          src="https://images.unsplash.com/photo-1599839619722-39751411ea63?auto=format&fit=crop&q=80&w=800&h=600"
+          alt="Nelayan Tambak Udang"
+          fill
+          className="object-cover"
+          priority
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
+        <div className="absolute bottom-5 left-5 right-5">
+          <span className="inline-block px-2.5 py-1 rounded-full text-[10px] font-bold bg-[var(--orange-shrimp)] text-white mb-2 shadow-md">
+            Edukasi
+          </span>
+          <h1 className="text-2xl font-bold text-white leading-tight drop-shadow-md">
+            Potensi Ekonomi dari Limbah Cangkang Udang
+          </h1>
+        </div>
+      </div>
+
+      {/* ====== Content Body ====== */}
+      <div className="px-5 py-6 md:py-12 max-w-3xl mx-auto">
+        {/* Intro Text */}
+        <p className="text-foreground/80 text-sm leading-relaxed mb-6 font-medium">
+          Limbah udang yang selama ini dianggap sebagai sampah, ternyata memiliki potensi nilai ekonomi yang sangat tinggi jika dikelola dengan benar. Di Banda Aceh, inisiatif ini mulai memberdayakan komunitas nelayan lokal.
+        </p>
+
+        {/* Image 2 (Feed/Grains) */}
+        <div className="relative w-full h-[200px] rounded-2xl overflow-hidden mb-6 shadow-md">
+          <Image
+            src="https://images.unsplash.com/photo-1589923188900-85dae523342b?auto=format&fit=crop&q=80&w=800&h=400"
+            alt="Pakan Udang"
+            fill
+            className="object-cover"
           />
-        </svg>
-      </div>
-
-      {/* ====== Category Filter ====== */}
-      <div className="px-5 -mt-1 mb-4">
-        <div className="flex gap-2 overflow-x-auto pb-1 scrollbar-hide">
-          {categories.map((cat) => (
-            <button
-              key={cat}
-              onClick={() => setActiveCategory(cat)}
-              className="shrink-0 px-4 py-2 rounded-full text-xs font-semibold transition-all duration-300"
-              style={{
-                background:
-                  activeCategory === cat
-                    ? "var(--ocean-green)"
-                    : "rgba(90, 153, 135, 0.08)",
-                color: activeCategory === cat ? "#fff" : "var(--ocean-green)",
-              }}
-            >
-              {cat}
-            </button>
-          ))}
-        </div>
-      </div>
-
-      {/* ====== Featured Article ====== */}
-      {activeCategory === "Semua" && featured && (
-        <section className="px-5 mb-5">
-          <div
-            className="rounded-2xl overflow-hidden relative"
-            style={{
-              background: `linear-gradient(160deg, ${featured.color}, ${featured.color}dd)`,
-            }}
-          >
-            <div className="absolute inset-0 overflow-hidden pointer-events-none">
-              <div
-                className="absolute -bottom-6 -right-6 w-28 h-28 rounded-full opacity-15"
-                style={{ background: "#fff" }}
-              />
-              <div
-                className="absolute top-4 -left-4 w-16 h-16 rounded-full opacity-10"
-                style={{ background: "#fff" }}
-              />
-            </div>
-
-            <div className="relative p-5">
-              <div className="flex items-center gap-1.5 mb-3">
-                <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-white/20 text-white">
-                  ⭐ Sorotan
-                </span>
-                <span className="px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-white/15 text-white/90">
-                  {featured.category}
-                </span>
-              </div>
-              <h2 className="text-white text-lg font-bold leading-snug mb-2">
-                {featured.title}
-              </h2>
-              <p className="text-white/80 text-xs leading-relaxed mb-4">
-                {featured.excerpt}
-              </p>
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-3 text-white/60 text-[10px]">
-                  <span className="flex items-center gap-1">
-                    <Calendar size={10} />
-                    {featured.date}
-                  </span>
-                  <span className="flex items-center gap-1">
-                    <Clock size={10} />
-                    {featured.readTime}
-                  </span>
-                </div>
-                <span className="flex items-center gap-1 text-white text-xs font-semibold">
-                  Baca
-                  <ChevronRight size={14} />
-                </span>
-              </div>
-            </div>
-          </div>
-        </section>
-      )}
-
-      {/* ====== News List ====== */}
-      <section className="px-5 mb-8">
-        <h3 className="text-sm font-bold text-foreground/70 uppercase tracking-wider mb-3">
-          {activeCategory === "Semua" ? "Artikel Lainnya" : activeCategory}
-        </h3>
-
-        <div className="space-y-2.5">
-          {(activeCategory === "Semua" ? rest.filter((n) => !n.featured) : rest).map(
-            (article) => (
-              <div
-                key={article.id}
-                className="eco-card p-4 flex gap-3.5 cursor-pointer group"
-              >
-                {/* Color Indicator */}
-                <div className="shrink-0 flex flex-col items-center gap-1">
-                  <div
-                    className="w-2 h-2 rounded-full mt-1"
-                    style={{ background: article.color }}
-                  />
-                  <div
-                    className="w-0.5 flex-1 rounded-full"
-                    style={{ background: `${article.color}30` }}
-                  />
-                </div>
-
-                <div className="flex-1 min-w-0">
-                  <div className="flex items-center gap-2 mb-1.5">
-                    <span
-                      className="px-2 py-0.5 rounded-full text-[10px] font-semibold"
-                      style={{
-                        background: `${article.color}12`,
-                        color: article.color,
-                      }}
-                    >
-                      {article.category}
-                    </span>
-                  </div>
-                  <h4 className="text-sm font-semibold leading-snug mb-1 group-hover:text-ocean transition-colors">
-                    {article.title}
-                  </h4>
-                  <p className="text-xs text-foreground/50 leading-relaxed line-clamp-2">
-                    {article.excerpt}
-                  </p>
-                  <div className="flex items-center gap-3 mt-2 text-foreground/40 text-[10px]">
-                    <span className="flex items-center gap-1">
-                      <Calendar size={10} />
-                      {article.date}
-                    </span>
-                    <span className="flex items-center gap-1">
-                      <Clock size={10} />
-                      {article.readTime}
-                    </span>
-                  </div>
-                </div>
-              </div>
-            )
-          )}
         </div>
 
-        {filtered.length === 0 && (
-          <div className="text-center py-12">
-            <Newspaper
-              size={40}
-              className="mx-auto mb-3"
-              style={{ color: "rgba(90, 153, 135, 0.3)" }}
-            />
-            <p className="text-sm text-foreground/40">
-              Belum ada artikel dalam kategori ini
+        <p className="text-foreground/80 text-sm leading-relaxed mb-8">
+          Proses daur ulang mengubah cangkang udang menjadi kitin dan kitosan. Kitosan memiliki aplikasi luas di berbagai industri, mulai dari pertanian sebagai pupuk organik, hingga industri makanan dan farmasi.
+        </p>
+
+        {/* Green Informational Card */}
+        <div className="rounded-2xl p-5 mb-8 shadow-lg relative overflow-hidden" style={{ background: "var(--ocean-green-dark)" }}>
+          {/* Decorative SVG */}
+          <div className="absolute -right-6 -top-6 w-32 h-32 bg-[var(--ocean-green)] rounded-full opacity-50 blur-2xl" />
+          
+          <div className="relative z-10">
+            <div className="flex items-center gap-2 text-[var(--seafoam-mint)] mb-2">
+              <Leaf size={18} />
+              <h3 className="font-bold text-sm uppercase tracking-wider">Fakta Menarik</h3>
+            </div>
+            <p className="text-white text-base font-semibold leading-snug mb-4">
+              Setiap 10 kg limbah udang yang Anda setor dapat diolah menjadi 1 kg kitosan murni bermutu tinggi.
             </p>
+            <button className="text-xs font-bold text-white bg-[var(--orange-shrimp)] px-4 py-2 rounded-full inline-flex items-center gap-1 shadow-md hover:scale-105 transition-transform">
+              Mulai Setor <ChevronRight size={14} />
+            </button>
           </div>
-        )}
-      </section>
+        </div>
+
+        {/* Image 3 (Truck) */}
+        <div className="relative w-full h-[200px] rounded-2xl overflow-hidden mb-6 shadow-md">
+          <Image
+            src="https://images.unsplash.com/photo-1519003722824-194d4455a60c?auto=format&fit=crop&q=80&w=800&h=400"
+            alt="Truk Logistik"
+            fill
+            className="object-cover"
+          />
+        </div>
+
+        <h2 className="text-lg font-bold text-foreground mb-3">Sistem Logistik Cerdas</h2>
+        <p className="text-foreground/80 text-sm leading-relaxed mb-8">
+          EcoShrimp menggunakan sistem penjemputan cerdas. Truk kami akan otomatis mengatur rute terdekat untuk menjemput limbah dari nelayan yang sudah mencapai batas minimal penukaran.
+        </p>
+
+        {/* Product Callout */}
+        <div className="bg-white border border-[var(--ocean-green)]/15 rounded-2xl p-4 mb-8 flex gap-4 items-center shadow-md">
+          <div className="relative w-20 h-20 rounded-xl overflow-hidden bg-gray-100 shrink-0">
+            <Image
+              src="https://images.unsplash.com/photo-1592982537447-6f296dbed0f4?auto=format&fit=crop&q=80&w=200&h=200"
+              alt="Pupuk Chitosan"
+              fill
+              className="object-cover"
+            />
+          </div>
+          <div>
+            <div className="text-[10px] font-bold text-[var(--ocean-green)] uppercase tracking-wider mb-1">PRODUK HASIL DAUR ULANG</div>
+            <h4 className="font-bold text-foreground text-sm mb-1">Pupuk Organik Chitosan</h4>
+            <Link href="/marketplace" className="text-xs font-semibold text-[var(--orange-shrimp)] flex items-center gap-1 hover:underline">
+              Lihat di Marketplace <ChevronRight size={12} />
+            </Link>
+          </div>
+        </div>
+
+        {/* Image 4 (Pond) */}
+        <div className="relative w-full h-[200px] rounded-2xl overflow-hidden mb-6 shadow-md">
+          <Image
+            src="https://images.unsplash.com/photo-1544498308-3cb7217dc3e1?auto=format&fit=crop&q=80&w=800&h=400"
+            alt="Tambak Udang"
+            fill
+            className="object-cover"
+          />
+        </div>
+
+        <p className="text-foreground/80 text-sm leading-relaxed mb-8">
+          Siklus ini berputar kembali ke ekosistem tambak. Produk yang dihasilkan membantu menyehatkan lingkungan tambak udang, menciptakan sirkular ekonomi yang berkelanjutan di pesisir Aceh.
+        </p>
+
+        {/* Bottom Call to Action Card */}
+        <div className="rounded-2xl p-6 shadow-xl relative overflow-hidden text-center" style={{ background: "linear-gradient(135deg, var(--ocean-green), var(--ocean-green-dark))" }}>
+          <h3 className="font-bold text-white text-lg mb-2">Mari Berkontribusi!</h3>
+          <p className="text-white/80 text-xs mb-5 px-4">
+            Ubah limbah tambak Anda menjadi poin bernilai ekonomis sekarang juga.
+          </p>
+          <Link href="/waste-exchange" className="bg-[var(--orange-shrimp)] text-white font-bold text-sm py-3 px-8 rounded-full inline-block shadow-[0_4px_15px_rgba(232,93,54,0.4)] hover:scale-105 transition-transform">
+            Setor Limbah
+          </Link>
+        </div>
+
+      </div>
     </div>
   );
 }

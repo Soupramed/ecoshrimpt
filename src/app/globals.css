@@ -1,14 +1,14 @@
 @import "tailwindcss";
 
 :root {
-  --background: #f0fdf4;
-  --foreground: #1a2e1a;
-  --orange-shrimp: #F75E28;
-  --orange-shrimp-light: #ff8a5c;
-  --seafoam-mint: #CCFDED;
-  --ocean-green: #5A9987;
-  --ocean-green-dark: #3d7566;
-  --ocean-green-light: #7ab8a5;
+  --background: #E8F2EC;
+  --foreground: #1E2D27;
+  --orange-shrimp: #E85D36;
+  --orange-shrimp-light: #FF7B54;
+  --seafoam-mint: #D1EAE0;
+  --ocean-green: #2B5748;
+  --ocean-green-dark: #1F4035;
+  --ocean-green-light: #528070;
   --card-bg: rgba(255, 255, 255, 0.85);
   --card-border: rgba(90, 153, 135, 0.15);
   --shadow-sm: 0 1px 3px rgba(90, 153, 135, 0.08);

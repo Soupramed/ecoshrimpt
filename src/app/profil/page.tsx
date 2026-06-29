@@ -71,91 +71,81 @@ export default function ProfilPage() {
   return (
     <div className="min-h-dvh">
       {/* ====== Profile Header ====== */}
-      <div className="gradient-hero px-5 pt-12 pb-10 relative overflow-hidden">
-        <div className="absolute inset-0 overflow-hidden pointer-events-none">
-          <div
-            className="absolute -top-10 -right-10 w-36 h-36 rounded-full opacity-10"
-            style={{ background: "var(--seafoam-mint)" }}
-          />
-        </div>
+      <div className="px-5 pt-12 pb-6 relative overflow-hidden bg-background">
 
-        <div className="relative">
+        <div className="relative pt-6">
           <Link
             href="/"
-            className="inline-flex items-center gap-1 text-white/70 text-sm mb-6 hover:text-white transition-colors"
+            className="inline-flex items-center gap-1 text-[var(--ocean-green)] text-sm mb-4 font-semibold hover:opacity-80 transition-opacity"
           >
             <ArrowLeft size={16} />
             Kembali
           </Link>
 
-          <div className="flex items-center gap-4 mb-6">
+          <div className="flex items-center gap-4 mb-6 px-1">
             {/* Avatar */}
             <div
-              className="w-18 h-18 rounded-full flex items-center justify-center shrink-0"
+              className="w-14 h-14 rounded-full flex items-center justify-center shrink-0 border-2 border-[var(--ocean-green)]"
               style={{
-                background: "rgba(255,255,255,0.2)",
-                width: "72px",
-                height: "72px",
+                background: "var(--seafoam-mint)",
               }}
             >
-              <User size={32} className="text-white" />
+              <User size={24} className="text-[var(--ocean-green-dark)]" />
             </div>
             <div>
-              <h1 className="text-xl font-bold text-white">Ahmad Hanif</h1>
-              <div className="flex items-center gap-1.5 text-white/70 text-xs mt-0.5">
+              <h1 className="text-xl font-bold text-foreground">Ahmad Hanif</h1>
+              <div className="flex items-center gap-1.5 text-foreground/60 text-xs mt-0.5 font-medium">
                 <MapPin size={12} />
                 <span>Banda Aceh, Indonesia</span>
               </div>
-              <div className="flex items-center gap-1.5 text-white/70 text-xs mt-0.5">
-                <Calendar size={12} />
-                <span>Bergabung Juni 2026</span>
-              </div>
             </div>
           </div>
 
-          {/* Stats Row */}
-          <div className="grid grid-cols-3 gap-2">
-            {[
-              { label: "Green Points", value: totalPoints.toLocaleString(), icon: Award },
-              { label: "Total Limbah", value: totalWeight, icon: Recycle },
-              { label: "Setoran", value: totalSessions.toString(), icon: Calendar },
-            ].map((stat, i) => {
-              const Icon = stat.icon;
-              return (
-                <div
-                  key={i}
-                  className="rounded-xl p-3 text-center"
-                  style={{
-                    background: "rgba(255,255,255,0.12)",
-                    backdropFilter: "blur(8px)",
-                    border: "1px solid rgba(255,255,255,0.1)",
-                  }}
-                >
-                  <Icon size={16} className="text-white/80 mx-auto mb-1" />
-                  <div className="text-white font-bold text-sm">
-                    {stat.value}
+          {/* Large Points Card */}
+          <div 
+            className="rounded-2xl p-6 relative overflow-hidden shadow-xl"
+            style={{
+              background: "linear-gradient(135deg, var(--ocean-green-dark), var(--ocean-green))",
+              border: "1px solid rgba(255,255,255,0.1)",
+            }}
+          >
+            {/* Background Pattern */}
+            <div className="absolute right-0 top-0 bottom-0 w-1/2 opacity-20 pointer-events-none">
+              <svg width="100%" height="100%" viewBox="0 0 100 100" preserveAspectRatio="none">
+                <path d="M0 100 C 20 0 50 0 100 100 Z" fill="rgba(255,255,255,0.5)" />
+                <path d="M20 100 C 40 50 70 50 100 100 Z" fill="rgba(255,255,255,0.3)" />
+              </svg>
+            </div>
+
+            <div className="relative z-10">
+              <div className="flex items-center gap-2 text-white/80 text-sm font-medium mb-1">
+                <Award size={16} />
+                Total Green Points
+              </div>
+              <div className="text-white text-5xl font-extrabold tracking-tight mb-6">
+                1.250
+              </div>
+              
+              <div className="flex items-center gap-6">
+                <div>
+                  <div className="text-white/60 text-[10px] uppercase tracking-wider font-bold mb-1">Total Limbah</div>
+                  <div className="text-white font-semibold flex items-center gap-1.5">
+                    <Recycle size={14} />
+                    {totalWeight}
                   </div>
-                  <div className="text-white/60 text-[10px]">{stat.label}</div>
                 </div>
-              );
-            })}
+                <div>
+                  <div className="text-white/60 text-[10px] uppercase tracking-wider font-bold mb-1">Total Setoran</div>
+                  <div className="text-white font-semibold flex items-center gap-1.5">
+                    <Calendar size={14} />
+                    {totalSessions} Sesi
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
 
-        {/* Wave */}
-        <svg
-          className="absolute bottom-0 left-0 w-full"
-          viewBox="0 0 1440 60"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-          preserveAspectRatio="none"
-          style={{ height: "30px" }}
-        >
-          <path
-            d="M0 30C360 60 720 0 1080 30C1260 45 1380 20 1440 30V60H0V30Z"
-            fill="var(--background)"
-          />
-        </svg>
       </div>
 
       {/* ====== Riwayat Setoran ====== */}

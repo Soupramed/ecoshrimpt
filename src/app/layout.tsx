@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
-import BottomNav from "@/components/BottomNav";
+import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
 
 const inter = Inter({
   variable: "--font-geist-sans",
@@ -23,10 +24,16 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="id" className={`${inter.variable} h-full antialiased`}>
-      <body className="min-h-dvh flex flex-col bg-background text-foreground">
-        <main className="flex-1 page-content">{children}</main>
-        <BottomNav />
+    <html lang="id" className={`${inter.variable} antialiased`}>
+      <body className="min-h-dvh flex flex-col bg-background text-foreground overflow-x-hidden">
+        <Navbar />
+        
+        {/* Konten Utama */}
+        <main className="grow w-full bg-gray-50/30">
+          {children}
+        </main>
+
+        <Footer />
       </body>
     </html>
   );
